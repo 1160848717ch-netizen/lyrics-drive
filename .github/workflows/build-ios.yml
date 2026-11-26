@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['LyricsDrive-source.zip', '.github/workflows/build-ios.yml']
+    paths: ['LyricsDrive-source.zip']
 permissions:
   contents: read
 jobs:
@@ -41,6 +41,9 @@ jobs:
       - name: Compile iPhone app and widget
         working-directory: source
         run: bash scripts/build-ipa.sh
+      - name: Capture native light and dark UI
+        working-directory: source
+        run: bash scripts/capture-ui.sh
       - uses: actions/upload-artifact@v4
         with:
           name: LyricsDrive-unsigned-IPA
@@ -48,4 +51,6 @@ jobs:
             source/build/LyricsDrive-unsigned.ipa
             source/build/SHA256SUMS.txt
             source/build/BUILD-INFO.txt
+            source/build/UI-light.png
+            source/build/UI-dark.png
           retention-days: 30
