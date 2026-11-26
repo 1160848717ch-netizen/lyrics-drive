@@ -1,0 +1,51 @@
+name: Build iPhone IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['LyricsDrive-source.zip', '.github/workflows/build-ios.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 25
+    env:
+      SPOTIFY_CLIENT_ID: 1b196afe6d004eb495d77b3f84779ac6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack complete source
+        run: |
+          mkdir source
+          ditto -x -k LyricsDrive-source.zip source
+      - name: Select installed Xcode
+        run: |
+          python3 - <<'PY'
+          import glob, plistlib, subprocess
+          candidates = []
+          for app in glob.glob('/Applications/Xcode*.app'):
+              with open(app + '/Contents/Info.plist', 'rb') as f:
+                  version = plistlib.load(f)['CFBundleShortVersionString']
+              parts = tuple(int(x) for x in version.split('.') if x.isdigit())
+              candidates.append((parts, app))
+          if not candidates or max(candidates)[0] < (26,):
+              raise SystemExit('Xcode 26 or later required')
+          subprocess.run(['sudo', 'xcode-select', '-s', max(candidates)[1] + '/Contents/Developer'], check=True)
+          PY
+          xcodebuild -version
+      - name: Test lyric timing
+        working-directory: source
+        run: swift test
+      - name: Install project generator
+        run: brew install xcodegen
+      - name: Compile iPhone app and widget
+        working-directory: source
+        run: bash scripts/build-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LyricsDrive-unsigned-IPA
+          path: |
+            source/build/LyricsDrive-unsigned.ipa
+            source/build/SHA256SUMS.txt
+            source/build/BUILD-INFO.txt
+          retention-days: 30
