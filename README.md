@@ -1,12 +1,10 @@
-# Repository layout
-
-The complete editable application source is in **LyricsDrive-source.zip**. Extract it before using the local commands below. The root GitHub Actions workflow extracts, tests, builds and packages it automatically.
-
 # Lyrics Drive
 
 A free personal Spotify lyrics companion for iPhone and CarPlay. Based on the MIT-licensed [lyrics-carplay](https://github.com/darsy29/lyrics-carplay) project, with a timeline widget, CarPlay Live Activity layout, startup Shortcuts, background-session opt-in, error handling and cloud build workflow added.
 
 ## What it does
+
+Version 1.1 improves the real-car 1.0 experience: loading screens no longer become persisted widget timelines, delayed widget requests are rejected if newer playback or a Stop action has arrived, and successful polls keep the shared playback anchor fresh without reloading the widget every five seconds. Live Activities renew their stale deadline during long verses and pauses. Both CarPlay cards default to lyrics only, using a larger 28 pt type size and wrapped lines; Settings adds 18–40 pt size, system/rounded/serif/monospaced typefaces, title/next-line toggles and upward transitions on lyric changes. The preview reuses the extension's actual lyric view. These are per-line transitions, not a continuously running marquee; animation and update timing remain controlled by iOS/CarPlay. Very long lines or extreme font sizes can still exceed the card's physical space.
 
 - Reads the currently playing Spotify song and position with **read-only OAuth PKCE** authorization.
 - Looks up time-synced lyrics from **LRCLIB**, without another account, subscription or API key.
