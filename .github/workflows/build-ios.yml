@@ -53,4 +53,5 @@ jobs:
             source/build/BUILD-INFO.txt
             source/build/UI-light.png
             source/build/UI-dark.png
+            source/build/UI-settings.png
           retention-days: 30
