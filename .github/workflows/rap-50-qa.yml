@@ -1,0 +1,811 @@
+name: Chinese rap lyric coverage QA
+on:
+  push:
+    branches: ["qa/rap-50-2024-2026"]
+    paths: [".github/workflows/rap-50-qa.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: macos-26
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run released Swift lyric resolver against live providers
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir release qa
+          ditto -x -k LyricsDrive-source.zip release
+          cp release/Shared/{LyricTimeline,LyricsArtistMatching,LyricsService}.swift qa/
+          cd qa
+          cat > tracks.json <<'TRACKS'
+          [
+            {
+              "number": 1,
+              "year": 2024,
+              "title": "八方來財(Stacks from All Sides)",
+              "artists": [
+                "攬佬SKAI ISYOURGOD"
+              ],
+              "id": "7jm2PueKmv4EOHfdbdXMKT",
+              "url": "https://open.spotify.com/track/7jm2PueKmv4EOHfdbdXMKT",
+              "album": "八方來財(Stacks from All Sides)",
+              "ms": 173037
+            },
+            {
+              "number": 2,
+              "year": 2024,
+              "title": "桑塔纳",
+              "artists": [
+                "Melo"
+              ],
+              "id": "1gmhznGpuYYPLJ8nHPfFc9",
+              "url": "https://open.spotify.com/track/1gmhznGpuYYPLJ8nHPfFc9",
+              "album": "LIFE IS A MOVIE人生如戏",
+              "ms": 235500
+            },
+            {
+              "number": 3,
+              "year": 2024,
+              "title": "哦（That'it）",
+              "artists": [
+                "连麻Swimming",
+                "刀脚"
+              ],
+              "id": "4DPH6RzU2a3n5H4s6Fckfj",
+              "url": "https://open.spotify.com/track/4DPH6RzU2a3n5H4s6Fckfj",
+              "album": "邻家小丈夫",
+              "ms": 128000
+            },
+            {
+              "number": 4,
+              "year": 2024,
+              "title": "眼前的歌",
+              "artists": [
+                "王以太"
+              ],
+              "id": "6yK3WMoHLX8NdeDzHDGQJm",
+              "url": "https://open.spotify.com/track/6yK3WMoHLX8NdeDzHDGQJm",
+              "album": "Love Me Later",
+              "ms": 202933
+            },
+            {
+              "number": 5,
+              "year": 2024,
+              "title": "Pack It Up",
+              "artists": [
+                "INDEcompany",
+                "Top Barry"
+              ],
+              "id": "1h3O3TQ1zfsMGQ7PcKvrM2",
+              "url": "https://open.spotify.com/track/1h3O3TQ1zfsMGQ7PcKvrM2",
+              "album": "How I Shine",
+              "ms": 149845
+            },
+            {
+              "number": 6,
+              "year": 2024,
+              "title": "茉莉",
+              "artists": [
+                "GAI周延"
+              ],
+              "id": "1f5esjxZPENeYH1hSJb0EQ",
+              "url": "https://open.spotify.com/track/1f5esjxZPENeYH1hSJb0EQ",
+              "album": "底层逻辑",
+              "ms": 216048
+            },
+            {
+              "number": 7,
+              "year": 2024,
+              "title": "北派 - Live",
+              "artists": [
+                "辉子",
+                "秃子2z"
+              ],
+              "id": "0lznJ1GW5LmegPqU5UUhTW",
+              "url": "https://open.spotify.com/track/0lznJ1GW5LmegPqU5UUhTW",
+              "album": "新说唱2024 第5期 (下) [Live]",
+              "ms": 222772
+            },
+            {
+              "number": 8,
+              "year": 2024,
+              "title": "中文說唱 - 現場",
+              "artists": [
+                "新秀"
+              ],
+              "id": "0zvWFk65Ak35zPXuVG9XKi",
+              "url": "https://open.spotify.com/track/0zvWFk65Ak35zPXuVG9XKi",
+              "album": "新說唱2024 第三期（上集）",
+              "ms": 106116
+            },
+            {
+              "number": 9,
+              "year": 2024,
+              "title": "闪耀",
+              "artists": [
+                "謝帝"
+              ],
+              "id": "3fkbNMS7i90QpwOqj8T927",
+              "url": "https://open.spotify.com/track/3fkbNMS7i90QpwOqj8T927",
+              "album": "闪耀（Stellar Moments）",
+              "ms": 159111
+            },
+            {
+              "number": 10,
+              "year": 2024,
+              "title": "大展鴻圖(Blueprint Supreme)",
+              "artists": [
+                "攬佬SKAI ISYOURGOD",
+                "AR刘夫阳"
+              ],
+              "id": "0hEWvzkgbI301JZj947gFz",
+              "url": "https://open.spotify.com/track/0hEWvzkgbI301JZj947gFz",
+              "album": "八方來財(Stacks from All Sides)",
+              "ms": 212727
+            },
+            {
+              "number": 11,
+              "year": 2024,
+              "title": "燕南飛",
+              "artists": [
+                "Yitai Wang",
+                "PJ Morton"
+              ],
+              "id": "1ieeGi3BU72Eklaid2o8hJ",
+              "url": "https://open.spotify.com/track/1ieeGi3BU72Eklaid2o8hJ",
+              "album": "Love Me Later",
+              "ms": 188746
+            },
+            {
+              "number": 12,
+              "year": 2024,
+              "title": "焦慮Pt.2/膨脹",
+              "artists": [
+                "艾志恆Asen"
+              ],
+              "id": "2qtTjtxtbPTBJdpeA9BNk7",
+              "url": "https://open.spotify.com/track/2qtTjtxtbPTBJdpeA9BNk7",
+              "album": "Life After Small Town",
+              "ms": 192596
+            },
+            {
+              "number": 13,
+              "year": 2024,
+              "title": "小鎮的孩子",
+              "artists": [
+                "艾志恆Asen"
+              ],
+              "id": "2KgYw3CDGAR4Io21iciWvG",
+              "url": "https://open.spotify.com/track/2KgYw3CDGAR4Io21iciWvG",
+              "album": "Life After Small Town",
+              "ms": 328330
+            },
+            {
+              "number": 14,
+              "year": 2024,
+              "title": "无良道长",
+              "artists": [
+                "连麻Swimming",
+                "谢帝"
+              ],
+              "id": "1eexwXPYLItGZN8HLTzRZj",
+              "url": "https://open.spotify.com/track/1eexwXPYLItGZN8HLTzRZj",
+              "album": "邻家小丈夫",
+              "ms": 181500
+            },
+            {
+              "number": 15,
+              "year": 2024,
+              "title": "绿头记",
+              "artists": [
+                "Vansdaddy",
+                "攬佬SKAI ISYOURGOD"
+              ],
+              "id": "0eiSLoUppzgzgjTmP9SZ6y",
+              "url": "https://open.spotify.com/track/0eiSLoUppzgzgjTmP9SZ6y",
+              "album": "牛窝坑之子",
+              "ms": 179151
+            },
+            {
+              "number": 16,
+              "year": 2025,
+              "title": "山东王Freestyle",
+              "artists": [
+                "华云龙KLE"
+              ],
+              "id": "1VD4hDwkJfDZkB6riB69It",
+              "url": "https://open.spotify.com/track/1VD4hDwkJfDZkB6riB69It",
+              "album": "龙年",
+              "ms": 118895
+            },
+            {
+              "number": 17,
+              "year": 2025,
+              "title": "鼻塞",
+              "artists": [
+                "陈一豪Clear",
+                "INDEcompany"
+              ],
+              "id": "0IIQ5hmDYJHENdreBrJbg5",
+              "url": "https://open.spotify.com/track/0IIQ5hmDYJHENdreBrJbg5",
+              "album": "羞于启齿",
+              "ms": 170400
+            },
+            {
+              "number": 18,
+              "year": 2025,
+              "title": "仁义茶楼",
+              "artists": [
+                "GAI周延",
+                "功夫胖KUNGFU-PEN",
+                "盛宇D-SHINE",
+                "KEY.L刘聪"
+              ],
+              "id": "6H7MfH9hUKzo4Vq5qoGdZ4",
+              "url": "https://open.spotify.com/track/6H7MfH9hUKzo4Vq5qoGdZ4",
+              "album": "G-BLOCK Mixtape",
+              "ms": 229333
+            },
+            {
+              "number": 19,
+              "year": 2025,
+              "title": "杨过",
+              "artists": [
+                "Vinz-T"
+              ],
+              "id": "56MiWApAHeX7lLg3K2dRUm",
+              "url": "https://open.spotify.com/track/56MiWApAHeX7lLg3K2dRUm",
+              "album": "杨过",
+              "ms": 153402
+            },
+            {
+              "number": 20,
+              "year": 2025,
+              "title": "NO HOOK FREESTYLE Pt.4",
+              "artists": [
+                "Rapeter"
+              ],
+              "id": "3S0OfkY2tiiKy7AXmuH174",
+              "url": "https://open.spotify.com/track/3S0OfkY2tiiKy7AXmuH174",
+              "album": "IMGOOD别担心我",
+              "ms": 225000
+            },
+            {
+              "number": 21,
+              "year": 2025,
+              "title": "英雄",
+              "artists": [
+                "艾志恆Asen"
+              ],
+              "id": "4FXowmnB87pkpzvSAKRlhw",
+              "url": "https://open.spotify.com/track/4FXowmnB87pkpzvSAKRlhw",
+              "album": "在雨后醒来",
+              "ms": 183066
+            },
+            {
+              "number": 22,
+              "year": 2025,
+              "title": "天生痛苦 - (Prod.DOLBEATZ + 鱼尾)",
+              "artists": [
+                "SASIOVERLXRD"
+              ],
+              "id": "1fmUTrbR1F3viLyZTPXQIm",
+              "url": "https://open.spotify.com/track/1fmUTrbR1F3viLyZTPXQIm",
+              "album": "超级孙先生",
+              "ms": 117045
+            },
+            {
+              "number": 23,
+              "year": 2025,
+              "title": "3977",
+              "artists": [
+                "ljz329"
+              ],
+              "id": "2IYN4Bc9wzhiT3PUP4tZie",
+              "url": "https://open.spotify.com/track/2IYN4Bc9wzhiT3PUP4tZie",
+              "album": "3977",
+              "ms": 141200
+            },
+            {
+              "number": 24,
+              "year": 2025,
+              "title": "南部Southside",
+              "artists": [
+                "翁杰_Winjay"
+              ],
+              "id": "21L9pANcNU7HbGot0EjQ7Z",
+              "url": "https://open.spotify.com/track/21L9pANcNU7HbGot0EjQ7Z",
+              "album": "南部Southside",
+              "ms": 124642
+            },
+            {
+              "number": 25,
+              "year": 2025,
+              "title": "洗牌",
+              "artists": [
+                "SHarK",
+                "Rapeter"
+              ],
+              "id": "0yPGYdLC3Jy05NXkFZscZa",
+              "url": "https://open.spotify.com/track/0yPGYdLC3Jy05NXkFZscZa",
+              "album": "洗牌",
+              "ms": 154285
+            },
+            {
+              "number": 26,
+              "year": 2025,
+              "title": "Soulsense Twh Freestyle - Live",
+              "artists": [
+                "GALI",
+                "SoulSense TWH"
+              ],
+              "id": "1kSTyeTRJKPPgMTQtl3b2D",
+              "url": "https://open.spotify.com/track/1kSTyeTRJKPPgMTQtl3b2D",
+              "album": "Soulsense Twh Freestyle (Live)",
+              "ms": 211780
+            },
+            {
+              "number": 27,
+              "year": 2025,
+              "title": "莫愁乡",
+              "artists": [
+                "亞細亞曠世奇才"
+              ],
+              "id": "71D8DG6eD6OnyzrnugpwAa",
+              "url": "https://open.spotify.com/track/71D8DG6eD6OnyzrnugpwAa",
+              "album": "莫愁乡",
+              "ms": 136241
+            },
+            {
+              "number": 28,
+              "year": 2025,
+              "title": "重慶到成都",
+              "artists": [
+                "謝帝",
+                "Rich4ever",
+                "NOTTIBO1"
+              ],
+              "id": "6nEfsikcFzRHPToOu85nNE",
+              "url": "https://open.spotify.com/track/6nEfsikcFzRHPToOu85nNE",
+              "album": "Couple Hunnid All Star Mixtape Vol.1",
+              "ms": 228571
+            },
+            {
+              "number": 29,
+              "year": 2025,
+              "title": "爽文",
+              "artists": [
+                "华云龙KLE"
+              ],
+              "id": "5MFRCuVnZhy0JlRswEknsB",
+              "url": "https://open.spotify.com/track/5MFRCuVnZhy0JlRswEknsB",
+              "album": "龙年",
+              "ms": 136258
+            },
+            {
+              "number": 30,
+              "year": 2025,
+              "title": "枣庄一夜",
+              "artists": [
+                "华云龙KLE"
+              ],
+              "id": "4keHlatW9vIL4JHQgEBpDw",
+              "url": "https://open.spotify.com/track/4keHlatW9vIL4JHQgEBpDw",
+              "album": "龙年",
+              "ms": 184615
+            },
+            {
+              "number": 31,
+              "year": 2025,
+              "title": "底层特律",
+              "artists": [
+                "华云龙KLE",
+                "DiorBaby"
+              ],
+              "id": "3wHOrTO96EUlM7lYtuL3Fe",
+              "url": "https://open.spotify.com/track/3wHOrTO96EUlM7lYtuL3Fe",
+              "album": "龙年",
+              "ms": 222318
+            },
+            {
+              "number": 32,
+              "year": 2025,
+              "title": "生活麻辣烫",
+              "artists": [
+                "王齐铭WatchMe"
+              ],
+              "id": "3UIS0yCKq4XhsApUpzQkgR",
+              "url": "https://open.spotify.com/track/3UIS0yCKq4XhsApUpzQkgR",
+              "album": "生活麻辣燙",
+              "ms": 184286
+            },
+            {
+              "number": 33,
+              "year": 2026,
+              "title": "老马",
+              "artists": [
+                "OuttaWave"
+              ],
+              "id": "14kavQJGOzPEicZRrLgPL3",
+              "url": "https://open.spotify.com/track/14kavQJGOzPEicZRrLgPL3",
+              "album": "南下南下",
+              "ms": 194594
+            },
+            {
+              "number": 34,
+              "year": 2026,
+              "title": "Let Me Know",
+              "artists": [
+                "mac ova seas"
+              ],
+              "id": "3sEbKgMj1H8bw1ELL4i0gG",
+              "url": "https://open.spotify.com/track/3sEbKgMj1H8bw1ELL4i0gG",
+              "album": "Rebuild",
+              "ms": 263052
+            },
+            {
+              "number": 35,
+              "year": 2026,
+              "title": "台北一夜",
+              "artists": [
+                "Vansdaddy",
+                "华云龙"
+              ],
+              "id": "5vmHz2DoH1iLsx3T0ugnuC",
+              "url": "https://open.spotify.com/track/5vmHz2DoH1iLsx3T0ugnuC",
+              "album": "都市醉漢春日随笔2026",
+              "ms": 195361
+            },
+            {
+              "number": 36,
+              "year": 2026,
+              "title": "彩鈴",
+              "artists": [
+                "陈一豪Clear",
+                "王以太"
+              ],
+              "id": "4Z7OGiiS6BleJCulkqDxhg",
+              "url": "https://open.spotify.com/track/4Z7OGiiS6BleJCulkqDxhg",
+              "album": "彩鈴",
+              "ms": 212543
+            },
+            {
+              "number": 37,
+              "year": 2026,
+              "title": "DD backseat",
+              "artists": [
+                "Top Barry",
+                "Rapeter"
+              ],
+              "id": "0OmwEbPK78g7HAyee2B93S",
+              "url": "https://open.spotify.com/track/0OmwEbPK78g7HAyee2B93S",
+              "album": "DD backseat",
+              "ms": 196875
+            },
+            {
+              "number": 38,
+              "year": 2026,
+              "title": "神笔马良",
+              "artists": [
+                "Melo"
+              ],
+              "id": "0BKx2YTV6M6TWMIpXZ5pEX",
+              "url": "https://open.spotify.com/track/0BKx2YTV6M6TWMIpXZ5pEX",
+              "album": "弥赛亚狂想曲",
+              "ms": 220689
+            },
+            {
+              "number": 39,
+              "year": 2026,
+              "title": "周旋",
+              "artists": [
+                "王以太",
+                "艾热 AIR"
+              ],
+              "id": "0DekZOl0nJdJ7bMs0hhVas",
+              "url": "https://open.spotify.com/track/0DekZOl0nJdJ7bMs0hhVas",
+              "album": "太热爱",
+              "ms": 290731
+            },
+            {
+              "number": 40,
+              "year": 2026,
+              "title": "神选",
+              "artists": [
+                "SASIOVERLXRD"
+              ],
+              "id": "59cJCaKZ4WLmKLNmOA4LNP",
+              "url": "https://open.spotify.com/track/59cJCaKZ4WLmKLNmOA4LNP",
+              "album": "赫鬼",
+              "ms": 203115
+            },
+            {
+              "number": 41,
+              "year": 2026,
+              "title": "颜如玉2.0 - Live",
+              "artists": [
+                "李大奔BENZO",
+                "嚴浩翔",
+                "Rapeter"
+              ],
+              "id": "5ocsLZh2KgOlAgmTRaHBW5",
+              "url": "https://open.spotify.com/track/5ocsLZh2KgOlAgmTRaHBW5",
+              "album": "说唱巅峰对决2026 第9期 (Live)",
+              "ms": 272481
+            },
+            {
+              "number": 42,
+              "year": 2026,
+              "title": "无题",
+              "artists": [
+                "姜云升"
+              ],
+              "id": "5BSnC2iG4eaqtnWsjYB8aA",
+              "url": "https://open.spotify.com/track/5BSnC2iG4eaqtnWsjYB8aA",
+              "album": "无题",
+              "ms": 165365
+            },
+            {
+              "number": 43,
+              "year": 2026,
+              "title": "机会到了我们出",
+              "artists": [
+                "卡力老虎",
+                "Jesse MargieLa"
+              ],
+              "id": "2WrLOAhkjuA3zsJNVgqzAq",
+              "url": "https://open.spotify.com/track/2WrLOAhkjuA3zsJNVgqzAq",
+              "album": "商业与玩法",
+              "ms": 206415
+            },
+            {
+              "number": 44,
+              "year": 2026,
+              "title": "蓝车火",
+              "artists": [
+                "Candyshop",
+                "李文",
+                "Vansdaddy"
+              ],
+              "id": "5gTn2ZwUcZ4aVopefUcmBi",
+              "url": "https://open.spotify.com/track/5gTn2ZwUcZ4aVopefUcmBi",
+              "album": "Candytape2",
+              "ms": 158301
+            },
+            {
+              "number": 45,
+              "year": 2026,
+              "title": "BB（Feat. 马思唯）",
+              "artists": [
+                "PSY.P",
+                "Masiwei"
+              ],
+              "id": "7rLdNwmg0z890vLgsyvbN8",
+              "url": "https://open.spotify.com/track/7rLdNwmg0z890vLgsyvbN8",
+              "album": "伊力特（ELITE）",
+              "ms": 183243
+            },
+            {
+              "number": 46,
+              "year": 2026,
+              "title": "23",
+              "artists": [
+                "Taco",
+                "skiboyvv"
+              ],
+              "id": "6JpuWUGHaCxccyKVNjD5y9",
+              "url": "https://open.spotify.com/track/6JpuWUGHaCxccyKVNjD5y9",
+              "album": "Backstage Pops",
+              "ms": 142197
+            },
+            {
+              "number": 47,
+              "year": 2026,
+              "title": "双子 FT· PearBae小梨",
+              "artists": [
+                "BOBBYNOPEACE",
+                "PearBae小梨"
+              ],
+              "id": "5301j7Lo3zo6XZj6V0NqvX",
+              "url": "https://open.spotify.com/track/5301j7Lo3zo6XZj6V0NqvX",
+              "album": "双子 FT· PearBae小梨",
+              "ms": 183652
+            },
+            {
+              "number": 48,
+              "year": 2026,
+              "title": "中国人会飞 (The Chinese Can Fly)",
+              "artists": [
+                "Chalky Wong",
+                "攬佬SKAI ISYOURGOD"
+              ],
+              "id": "5ZKEXzA6Ba8e8YmtKWiLeC",
+              "url": "https://open.spotify.com/track/5ZKEXzA6Ba8e8YmtKWiLeC",
+              "album": "BALDNESS",
+              "ms": 117372
+            },
+            {
+              "number": 49,
+              "year": 2026,
+              "title": "撒哈拉的暴雨",
+              "artists": [
+                "连麻Swimming"
+              ],
+              "id": "3KXsaemLLQUzaTQoTFcvfF",
+              "url": "https://open.spotify.com/track/3KXsaemLLQUzaTQoTFcvfF",
+              "album": "斬鴨線",
+              "ms": 231724
+            },
+            {
+              "number": 50,
+              "year": 2026,
+              "title": "一張相片",
+              "artists": [
+                "连麻Swimming"
+              ],
+              "id": "4zNWNY7Tjr5KySZT8l9JZR",
+              "url": "https://open.spotify.com/track/4zNWNY7Tjr5KySZT8l9JZR",
+              "album": "斬鴨線",
+              "ms": 224842
+            }
+          ]
+          TRACKS
+          cat > RapQA.swift <<'SWIFT'
+          import Foundation
+          
+          enum ServiceError: LocalizedError {
+              case message(String)
+              var errorDescription: String? {
+                  switch self { case .message(let text): return text }
+              }
+          }
+          
+          enum SharedStore {
+              struct Cache: Sendable {
+                  func lyrics(for track: Playback, at date: Date) -> [LyricLine]? { nil }
+              }
+              static let lyricsCache = Cache()
+              static func rememberLyrics(_ lines: [LyricLine], for track: Playback) throws {}
+          }
+          
+          struct Track: Codable, Sendable {
+              let number: Int
+              let year: Int
+              let title: String
+              let artists: [String]
+              let id: String
+              let url: String
+              let album: String
+              let ms: Int
+          }
+          
+          struct Candidate: Codable, Sendable {
+              let title: String?
+              let artist: String?
+              let duration: Double?
+              let accepted: Bool
+          }
+          
+          final class LookupTrace: @unchecked Sendable {
+              private let lock = NSLock()
+              private var requests = [String]()
+              private var candidates = [Candidate]()
+          
+              func request(_ value: String) {
+                  lock.lock()
+                  defer { lock.unlock() }
+                  requests.append(value)
+              }
+          
+              func record(_ candidate: Candidate) {
+                  lock.lock()
+                  defer { lock.unlock() }
+                  if candidates.count < 24 { candidates.append(candidate) }
+              }
+          
+              func snapshot() -> ([String], [Candidate]) {
+                  lock.lock()
+                  defer { lock.unlock() }
+                  return (requests, candidates)
+              }
+          }
+          
+          enum QA {
+              @TaskLocal static var trace: LookupTrace?
+          }
+          
+          struct Result: Encodable {
+              let track: Track
+              let source: String?
+              let timedLineCount: Int
+              let firstSecond: Double?
+              let lastSecond: Double?
+              let elapsedSeconds: Double
+              let message: String?
+              let requests: [String]
+              let candidates: [Candidate]
+          }
+          
+          @main struct RapQA {
+              static func check(_ track: Track) async -> Result {
+                  let trace = LookupTrace()
+                  let started = Date()
+                  let playback = Playback(id: track.id, title: track.title, artist: track.artists.first ?? "",
+                      album: track.album, duration: Double(track.ms) / 1000, progress: 0, isPlaying: false,
+                      capturedAt: started, creditedArtists: track.artists)
+                  return await QA.$trace.withValue(trace) {
+                      var result: LyricsResult?
+                      var errorDescription: String?
+                      do {
+                          result = try await LyricsService.shared.lyrics(for: playback)
+                      } catch {
+                          errorDescription = error.localizedDescription
+                      }
+                      let lines = result?.lines.filter { !$0.text.isEmpty } ?? []
+                      let (requests, candidates) = trace.snapshot()
+                      return .init(track: track, source: result?.source, timedLineCount: lines.count,
+                          firstSecond: lines.first?.time, lastSecond: lines.last?.time,
+                          elapsedSeconds: Date().timeIntervalSince(started),
+                          message: errorDescription ?? result?.message, requests: requests, candidates: candidates)
+                  }
+              }
+          
+              static func main() async throws {
+                  let tracks = try JSONDecoder().decode([Track].self, from: Data(contentsOf: URL(fileURLWithPath: "tracks.json")))
+                  guard tracks.count == 50 && Set(tracks.map(\.id)).count == 50 else {
+                      throw ServiceError.message("Expected 50 distinct Spotify tracks")
+                  }
+                  let encoder = JSONEncoder()
+                  encoder.outputFormatting = [.sortedKeys]
+                  var results = [Result]()
+                  for start in stride(from: 0, to: tracks.count, by: 4) {
+                      await withTaskGroup(of: Result.self) { group in
+                          for track in tracks[start..<min(start + 4, tracks.count)] {
+                              group.addTask { await check(track) }
+                          }
+                          for await result in group {
+                              results.append(result)
+                              print("\(result.track.number) \(result.track.title) · \(result.source ?? "no timed match") · \(result.timedLineCount) timed lines")
+                          }
+                      }
+                  }
+                  encoder.outputFormatting.insert(.prettyPrinted)
+                  try encoder.encode(results.sorted { $0.track.number < $1.track.number })
+                      .write(to: URL(fileURLWithPath: "rap-50-results.json"))
+              }
+          }
+          SWIFT
+          cat > instrument.py <<'PYTHON'
+          from pathlib import Path
+          
+          service = Path("LyricsService.swift")
+          text = service.read_text(encoding="utf-8")
+          
+          def insert(before, after):
+              global text
+              assert text.count(before) == 1, before
+              text = text.replace(before, after, 1)
+          
+          insert("    var message: String?\n", "    var message: String?\n    var source: String? = nil\n")
+          insert("        if !hasLyrics(lines) { lines = [] }", "        if !hasLyrics(lines) { lines = [] }\n        var source: String? = lines.isEmpty ? nil : \"LRCLIB\"")
+          insert("do { lines = try await kugou(track, artist: artist) }", 'do {\n                    lines = try await kugou(track, artist: artist)\n                    if !lines.isEmpty { source = "酷狗" }\n                }')
+          insert("do { lines = try await liriqo(track, artist: artist) }", 'do {\n                    lines = try await liriqo(track, artist: artist)\n                    if !lines.isEmpty { source = "LiriQo" }\n                }')
+          insert("lines.isEmpty ? \"暂无同步歌词\" : nil)", "lines.isEmpty ? \"暂无同步歌词\" : nil, source: source)")
+          insert("        LyricsArtistMatching.matchesRecording(title: title, artist: artist, duration: duration, track: track)", "        let accepted = LyricsArtistMatching.matchesRecording(title: title, artist: artist, duration: duration, track: track)\n        QA.trace?.record(.init(title: title, artist: artist, duration: duration, accepted: accepted))\n        return accepted")
+          insert("        let (data, response) = try await URLSession.shared.data(for: request)", "        let (data, response) = try await URLSession.shared.data(for: request)")
+          insert("        if http.statusCode == 404", '        QA.trace?.request("\\(components.host ?? "unknown")\\(components.path) \\(http.statusCode)")\n        if http.statusCode == 404')
+          service.write_text(text, encoding="utf-8")
+          
+          PYTHON
+          python3 instrument.py
+          swiftc -swift-version 6 LyricTimeline.swift LyricsArtistMatching.swift LyricsService.swift RapQA.swift -o rap-qa
+          ./rap-qa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Chinese-rap-50-results
+          path: qa/rap-50-results.json
+          retention-days: 14
+
