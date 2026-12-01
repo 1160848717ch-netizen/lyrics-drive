@@ -761,16 +761,13 @@ jobs:
                   let encoder = JSONEncoder()
                   encoder.outputFormatting = [.sortedKeys]
                   var results = [Result]()
-                  for start in stride(from: 0, to: tracks.count, by: 4) {
-                      await withTaskGroup(of: Result.self) { group in
-                          for track in tracks[start..<min(start + 4, tracks.count)] {
-                              group.addTask { await check(track) }
-                          }
-                          for await result in group {
-                              results.append(result)
-                              print("\(result.track.number) \(result.track.title) · \(result.source ?? "no timed match") · \(result.timedLineCount) timed lines")
-                          }
-                      }
+                  let pending = Set([5, 11, 15, 19, 26, 34, 37, 38, 40, 41, 42, 44, 46])
+                  let retryTracks = tracks.filter { pending.contains($0.number) }
+                  for (index, track) in retryTracks.enumerated() {
+                      if index > 0 { try await Task.sleep(for: .seconds(8)) }
+                      let result = await check(track)
+                      results.append(result)
+                      print("\(result.track.number) \(result.track.title) · \(result.source ?? "no timed match") · \(result.timedLineCount) timed lines")
                   }
                   encoder.outputFormatting.insert(.prettyPrinted)
                   try encoder.encode(results.sorted { $0.track.number < $1.track.number })
